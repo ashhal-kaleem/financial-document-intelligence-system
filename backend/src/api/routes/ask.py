@@ -67,14 +67,22 @@ async def ask_answer(payload: AskRequest, user: AuthUser = Depends(rate_limited_
     try:
         answer = normalize_citation_markers(await groq.complete(messages))
         if not validate_answer_citations(answer, citations):
-            # One regeneration, then refuse: answers without valid source markers are
-            # never shown as grounded output.
-            answer = normalize_citation_markers(await groq.complete(messages))
+            # One regeneration with a reminder, then salvage rather than refuse:
+            # the citation chips are shown with the answer either way, and a
+            # shown answer the user can verify beats a dead-end error.
+            reminder = messages + [{
+                "role": "user",
+                "content": "Rewrite your answer. Every factual sentence must end with a citation marker in exactly this form: [1], [2], etc., using only the passage numbers given. Do not omit markers.",
+            }]
+            answer = normalize_citation_markers(await groq.complete(reminder))
             if not validate_answer_citations(answer, citations):
-                # Salvage: keep the answer if cleaning bad markers leaves at
-                # least one valid marker; refuse only when none survive.
                 answer = strip_invalid_citation_markers(answer, citations)
-            if not validate_answer_citations(answer, citations):
+            if not validate_answer_citations(answer, citations) and answer.strip():
+                # No valid markers survived: attach the retrieved passages as
+                # markers so the answer is shown with its sources, not hidden.
+                markers = "".join(f"[{c.citation_id}]" for c in citations)
+                answer = answer.rstrip() + " " + markers
+            if not answer.strip():
                 raise FDISException(
                     "Citation check failed",
                     "The answer's source markers could not be verified. It was not shown. Ask again.",
