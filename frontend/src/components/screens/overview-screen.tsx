@@ -15,6 +15,29 @@ export function OverviewScreen() {
       <DocumentState state={state} retry={retry} />
       {(state === "ready" || state === "empty") && (
         <>
+          {documents.length === 0 && (
+            <section>
+              <h1 className="text-xl font-medium fam-ink">
+                Your document workspace
+              </h1>
+              <p className="mt-2 max-w-xl text-sm leading-6 fam-sub">
+                Upload a financial PDF, ask questions in plain English, and
+                get cited answers from the document.
+              </p>
+              <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                {[
+                  ["1. Upload", "Add a financial PDF, such as an annual report or 10-K."],
+                  ["2. Ask", "Ask about revenue, risks, or anything in the filing."],
+                  ["3. Verify", "Check cited excerpts before you rely on an answer."],
+                ].map(([title, text]) => (
+                  <div key={title} className="rounded-[22px] bg-white p-6">
+                    <p className="text-sm font-medium fam-ink">{title}</p>
+                    <p className="mt-2 text-sm leading-6 fam-sub">{text}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
           <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             {[
               ["Your documents", documents.length],

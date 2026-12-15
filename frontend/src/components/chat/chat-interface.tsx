@@ -210,13 +210,24 @@ export function ChatInterface() {
                     implicit all-document scope.
                   </p>
                 ) : (
-                  <p className="text-xs">
-                    Open the PDF you want from{" "}
-                    <Link href="/documents" className="underline">
-                      Documents
-                    </Link>{" "}
-                    to ask about it.
-                  </p>
+                  <div>
+                    <p className="text-xs">Choose a document to ask about:</p>
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {ready.map((d) => (
+                        <button
+                          key={d.id}
+                          onClick={() =>
+                            router.replace(
+                              `/qa?document=${encodeURIComponent(d.id)}`,
+                            )
+                          }
+                          className="min-h-11 rounded-full border border-[#ECE8F6] bg-white px-4 text-sm hover:border-[#6B6278]"
+                        >
+                          {d.filename}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                 )}
               </div>
             ) : null}

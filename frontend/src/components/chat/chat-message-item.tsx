@@ -77,7 +77,14 @@ export function ChatMessageItem({
           </div>
           {message.citations && message.citations.length > 0 && (
             <div className="mt-3.5 flex flex-wrap gap-1.5">
-              {message.citations.map((c, i) => (
+              {message.citations
+                .filter(
+                  (c, i, all) =>
+                    all.findIndex(
+                      (x) => x.document === c.document && x.page === c.page,
+                    ) === i,
+                )
+                .map((c, i) => (
                 <button
                   key={`${c.document}-${c.page}-${i}`}
                   onClick={() => onCitationClick?.(c)}
