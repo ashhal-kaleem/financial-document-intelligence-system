@@ -91,11 +91,12 @@ async def test_quota_exhaustion_blocks_before_any_model_call(monkeypatch, quota,
 
 
 @pytest.mark.asyncio
-async def test_answer_without_valid_citations_is_retried_once_then_refused(monkeypatch):
+async def test_answer_without_valid_citations_is_retried_then_salvaged(monkeypatch):
     ask_routes, q, g = make_route(monkeypatch, answers=["no markers here", "still none"])
-    with pytest.raises(FDISException) as err:
-        await ask_routes.ask_answer(AskRequest(question="Revenue?"), auth.AuthUser(OWNER))
-    assert err.value.status_code == 422 and err.value.code == "invalid_citations"
+    result = await ask_routes.ask_answer(AskRequest(question="Revenue?"), auth.AuthUser(OWNER))
+    # Shown with its sources attached, never a dead-end error.
+    assert result["data"]["answer"].startswith("still none")
+    assert "[1]" in result["data"]["answer"]
     assert len(g.calls) == 2
 
 
@@ -180,7 +181,7 @@ def test_fullwidth_citation_markers_are_normalized(monkeypatch):
 
 @pytest.mark.asyncio
 async def test_failed_answer_refunds_exactly_one_question_unit(monkeypatch):
-    ask_routes, q, g = make_route(monkeypatch, answers=["no markers", "still none"])
+    ask_routes, q, g = make_route(monkeypatch, answers=["", ""])
     with pytest.raises(FDISException):
         await ask_routes.ask_answer(AskRequest(question="Revenue?"), auth.AuthUser(OWNER))
     assert q.refunds == [OWNER]
