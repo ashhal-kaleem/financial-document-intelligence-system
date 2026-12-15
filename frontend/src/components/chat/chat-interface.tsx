@@ -157,6 +157,13 @@ export function ChatInterface() {
   };
   const clear = () => {
     if (isStreaming) return;
+    if (
+      messages.length &&
+      !window.confirm(
+        "Start a new conversation? The current conversation and its saved messages will be cleared.",
+      )
+    )
+      return;
     setMessages([]);
     setDraft("");
     setError("");
