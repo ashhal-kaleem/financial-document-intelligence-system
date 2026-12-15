@@ -77,8 +77,9 @@ export function UploadModal({ onUploaded }: { onUploaded?: () => void }) {
           <DialogTitle>Upload a PDF</DialogTitle>
           <DialogDescription>
             Your private library stores the original PDF and indexed text.
-            Questions and retrieved excerpts go to AI only after you connect and
-            consent. Free hosting may delay processing.
+            When you ask a question, the question and the retrieved excerpts
+            are sent to an AI model to write the answer. Free hosting may
+            delay processing.
           </DialogDescription>
         </DialogHeader>
         <label
@@ -102,7 +103,10 @@ export function UploadModal({ onUploaded }: { onUploaded?: () => void }) {
           />
           {file && (
             <span className="mt-3 block break-all text-xs">
-              {file.name} · {(file.size / 1024 / 1024).toFixed(2)} MB
+              {file.name} ·{" "}
+              {file.size < 1024 * 1024
+                ? `${(file.size / 1024).toFixed(1)} KB`
+                : `${(file.size / 1024 / 1024).toFixed(2)} MB`}
             </span>
           )}
         </label>

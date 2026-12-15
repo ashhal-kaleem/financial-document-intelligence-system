@@ -2,6 +2,7 @@
 
 import { useFDISStore } from "@/store/useFDISStore";
 import { ensureGuestSession } from "@/lib/supabase";
+import { useEffect, useState } from "react";
 
 async function retrySession() {
   await ensureGuestSession();
@@ -17,6 +18,13 @@ export function DocumentState({
   hideUpload?: boolean;
 }) {
   const { setUploadOpen } = useFDISStore();
+  const [showRetry, setShowRetry] = useState(false);
+  useEffect(() => {
+    setShowRetry(false);
+    if (state !== "signed-out" && state !== "loading") return;
+    const timer = setTimeout(() => setShowRetry(true), 8000);
+    return () => clearTimeout(timer);
+  }, [state]);
   if (state === "ready") return null;
   return (
     <section className="rounded-[22px] bg-white p-6 sm:p-8" aria-live="polite">
@@ -38,7 +46,9 @@ export function DocumentState({
               ? "Loading your private library. Free hosting can take longer to start; this request will show a retry option if it takes too long."
               : "Upload a PDF to start. Only your uploaded documents will appear here."}
       </p>
-      {state !== "loading" && !(state === "empty" && hideUpload) && (
+      {state !== "loading" &&
+        !(state === "empty" && hideUpload) &&
+        (state !== "signed-out" || showRetry) && (
         <button
           onClick={() =>
             state === "signed-out"
