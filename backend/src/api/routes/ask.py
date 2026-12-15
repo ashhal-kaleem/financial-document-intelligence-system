@@ -4,7 +4,7 @@ from src.core.auth import AuthUser
 from src.core.config import get_settings
 from src.core.errors import FDISException
 from src.core.rate_limit import rate_limited_user
-from src.domain.citation import NOT_COVERED_ANSWER, normalize_citation_markers, validate_answer_citations
+from src.domain.citation import NOT_COVERED_ANSWER, normalize_citation_markers, strip_invalid_citation_markers, validate_answer_citations
 from src.domain.models import AskRequest
 from src.infrastructure.groq_client import GroqClient
 from src.infrastructure.supabase_client import SupabaseClient
@@ -70,6 +70,10 @@ async def ask_answer(payload: AskRequest, user: AuthUser = Depends(rate_limited_
             # One regeneration, then refuse: answers without valid source markers are
             # never shown as grounded output.
             answer = normalize_citation_markers(await groq.complete(messages))
+            if not validate_answer_citations(answer, citations):
+                # Salvage: keep the answer if cleaning bad markers leaves at
+                # least one valid marker; refuse only when none survive.
+                answer = strip_invalid_citation_markers(answer, citations)
             if not validate_answer_citations(answer, citations):
                 raise FDISException(
                     "Citation check failed",

@@ -1,7 +1,6 @@
 import pytest
 from src.infrastructure.embedding_client import EmbeddingClient
 from src.infrastructure.supabase_client import SupabaseClient
-from src.infrastructure.resend_client import ResendClient
 
 
 @pytest.mark.live
@@ -23,7 +22,3 @@ def test_supabase_client_initialization():
     assert "apikey" in client.headers
     assert "Authorization" in client.headers
 
-
-def test_resend_client_initialization():
-    client = ResendClient()
-    assert client.api_key is not None

@@ -32,8 +32,6 @@ class Settings(BaseSettings):
     GUEST_DATA_TTL_HOURS: int = Field(24, ge=1, description="Anonymous guest uploads auto-delete after this many hours")
     CRON_SECRET: str = Field("", description="Bearer secret Vercel Cron sends to the scheduled sweep endpoint")
 
-    # Transactional Email Configuration
-    RESEND_API_KEY: str = Field("", description="Resend Email API Key")
 
     # Embedding & RAG Parameters
     MAX_DOCUMENT_CHUNKS: int = Field(2000, ge=1, le=5000, description="Bound CPU/memory work per report")

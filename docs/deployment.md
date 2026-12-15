@@ -1,6 +1,6 @@
 # Deployment runbook
 
-Revised 22 November 2026. The frontend and FastAPI backend use separate Vercel Hobby projects. Supabase holds auth, private PDFs and vectors. The old Render service stays suspended as a rollback option. A deployed app is not a production-acceptance certificate, and this file grants no account, data or spending authority.
+Revised 22 November 2026. The frontend and FastAPI backend use separate Vercel Hobby projects. Supabase holds auth, private PDFs and vectors. A deployed app is not a production-acceptance certificate, and this file grants no account, data or spending authority.
 
 ## Backend build
 

@@ -2,7 +2,7 @@
 const nextConfig = {
   reactStrictMode: true,
   async rewrites() {
-    // Local-only proxy. Production calls the configured Render API directly.
+    // Local-only proxy. Production calls the configured backend API directly.
     // Do not point production routes at the removed Vercel Python backend.
     return process.env.NODE_ENV === "development"
       ? [

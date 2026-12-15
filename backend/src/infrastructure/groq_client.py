@@ -63,7 +63,8 @@ class GroqClient:
             retry_after = res.headers.get("retry-after")
             detail = "Today's free AI quota is exhausted. Try again later. No paid fallback was used."
             if retry_after and retry_after.isdigit() and int(retry_after) < 600:
-                detail = f"The free AI service is rate limited. Retry in about {retry_after} seconds. No paid fallback was used."
+                unit = "second" if retry_after == 1 else "seconds"
+                detail = f"The free AI service is rate limited. Retry in about {retry_after} {unit}. No paid fallback was used."
             raise FDISException("Free quota exhausted", detail, 429, "free_quota_exhausted")
         if res.status_code in (401, 403):
             logger.warning("Groq rejected the configured key (%s)", res.status_code)

@@ -54,7 +54,7 @@ A local re-encoding of 18 live public chunks, 30 authored expected-number checks
 
 ## Data and deployment discipline
 
-Keep code/main, backend deployment and frontend deployment provenance separate: the frontend auto-deploys from GitHub; the backend has no git link and is deployed with the Vercel CLI from `backend/`. The suspended Render service/config remains a rollback artifact, not the current host.
+Keep code/main, backend deployment and frontend deployment provenance separate: the frontend auto-deploys from GitHub; the backend has no git link and is deployed with the Vercel CLI from `backend/`.
 
 ## Follow-up fixes (2026-11-22, second batch)
 - Rejected answers no longer burn the daily question quota: any failure during generation or citation validation refunds the guest's and the global quota unit (migration 0009, verified live with a fixture identity; the provider's own token spend is separate and is not refundable).

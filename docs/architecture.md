@@ -16,7 +16,7 @@ The tokenizer has a 256-wordpiece ceiling. Overlong document chunks are split wi
 
 The encoder loads one ONNX session per warm process. Each input is encoded independently to avoid dynamic-quantization batch-neighbor effects. One CPU thread and a per-process inference lock bound local concurrency. Parsing and embedding have cooperative budgets; documents also have a chunk cap. These are not a durable job system or a distributed spending/abuse quota. The host can still terminate a request and `/tmp` is not persistent storage.
 
-A Postgres-backed worker path remains for a long-running host, with claims, heartbeats and fenced writes. It is not used on Vercel. The former Render service is preserved as rollback, not silently reactivated.
+A Postgres-backed worker path remains for a long-running host, with claims, heartbeats and fenced writes. It is not used on Vercel.
 
 ## Access and deletion
 
