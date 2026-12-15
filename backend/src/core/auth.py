@@ -53,7 +53,7 @@ def auth_bypass_enabled() -> bool:
     s = get_settings()
     if s.AUTH_REQUIRED or not s.DEBUG:
         return False
-    return not any(os.environ.get(v) for v in ("RENDER", "VERCEL", "VERCEL_ENV", "FLY_APP_NAME", "K_SERVICE"))
+    return not any(os.environ.get(v) for v in ("VERCEL", "VERCEL_ENV", "FLY_APP_NAME", "K_SERVICE"))
 
 
 LOCAL_DEV_USER = AuthUser(id="00000000-0000-0000-0000-000000000000", email="dev@localhost", is_anonymous=True)

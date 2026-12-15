@@ -190,14 +190,14 @@ def test_local_embedding_batches_without_network(monkeypatch):
 
 @pytest.mark.parametrize(
     "auth_required,debug,platform,expected",
-    [(True, True, None, False), (False, False, None, False), (False, True, "RENDER", False),
+    [(True, True, None, False), (False, False, None, False), (False, True, "VERCEL", False),
      (False, True, "VERCEL", False), (False, True, None, True)],
 )
 def test_auth_bypass_fails_closed(monkeypatch, auth_required, debug, platform, expected):
     s = get_settings()
     monkeypatch.setattr(s, "AUTH_REQUIRED", auth_required)
     monkeypatch.setattr(s, "DEBUG", debug)
-    for v in ("RENDER", "VERCEL", "VERCEL_ENV", "FLY_APP_NAME", "K_SERVICE"):
+    for v in ("VERCEL", "VERCEL_ENV", "FLY_APP_NAME", "K_SERVICE"):
         monkeypatch.delenv(v, raising=False)
     if platform:
         monkeypatch.setenv(platform, "1")
