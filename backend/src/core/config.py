@@ -50,7 +50,7 @@ class Settings(BaseSettings):
     PORT: int = Field(8000, description="FastAPI server port")
     HOST: str = Field("0.0.0.0", description="FastAPI server host")
     DEBUG: bool = Field(False, description="Debug mode")
-    MAX_UPLOAD_SIZE_BYTES: int = Field(25 * 1024 * 1024, description="Max PDF upload size in bytes")
+    MAX_UPLOAD_SIZE_BYTES: int = Field(4 * 1024 * 1024, description="Max PDF upload size in bytes")
     INGESTION_MODE: str = Field("inline", description="inline = process inside the upload request; queue = store, return 202, a background worker processes (needs a long-running host)")
     WORKER_POLL_SECONDS: float = Field(5.0, description="Queue poll interval")
     JOB_STALE_SECONDS: int = Field(600, description="A claimed job older than this is retried")

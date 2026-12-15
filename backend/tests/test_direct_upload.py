@@ -59,10 +59,10 @@ def test_upload_url_rejects_empty():
 def test_upload_url_rejects_oversize():
     res = client.post(
         "/api/v1/documents/upload-url",
-        json={"filename": "big.pdf", "size": 26 * 1024 * 1024},
+        json={"filename": "big.pdf", "size": 5 * 1024 * 1024},
     )
     assert res.status_code == 422
-    assert "25MB" in res.json()["error"]["message"]
+    assert "4MB" in res.json()["error"]["message"]
 
 
 def test_upload_url_success_owner_scoped(monkeypatch):
