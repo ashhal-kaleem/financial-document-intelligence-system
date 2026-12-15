@@ -51,9 +51,6 @@ async def health_check():
         "answers": {
             "status": "configured_unverified" if settings.GROQ_API_KEY else "unconfigured",
             "model": settings.GROQ_MODEL,
-        },
-        "resend": {
-            "status": "configured_unverified" if settings.RESEND_API_KEY else "unconfigured",
         }
     }
     # Do not echo upstream error details or imply configured providers were probed.
