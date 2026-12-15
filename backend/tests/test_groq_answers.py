@@ -242,3 +242,20 @@ def test_system_prompt_script_matching_variants():
     assert "explicitly asks for a specific language or script, use that" in p
     # English stays English
     assert "English questions get English answers" in p
+
+
+def test_normalize_marker_variants():
+    from src.domain.citation import normalize_citation_markers
+    assert normalize_citation_markers("Revenue rose (1).") == "Revenue rose [1]."
+    assert normalize_citation_markers("Sales [1, 2] grew.") == "Sales [1][2] grew."
+    assert normalize_citation_markers("Sales [ 3 ] grew.") == "Sales [3] grew."
+
+
+def test_strip_invalid_markers_keeps_valid():
+    from src.domain.citation import strip_invalid_citation_markers, validate_answer_citations, create_citations_from_chunks
+    from src.domain.models import DocumentChunk
+    chunk = DocumentChunk(document_id="12345678-1234-5678-1234-567812345678", content="Revenue was 100.", source="a.pdf", page=1, chunk_index=0, total_chunks=1, similarity=0.9)
+    cits = create_citations_from_chunks([chunk])
+    cleaned = strip_invalid_citation_markers("Revenue was 100 [1] and risks grew [9].", cits)
+    assert "[9]" not in cleaned and "[1]" in cleaned
+    assert validate_answer_citations(cleaned, cits)
