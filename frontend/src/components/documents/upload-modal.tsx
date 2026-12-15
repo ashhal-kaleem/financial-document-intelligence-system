@@ -29,7 +29,7 @@ export function UploadModal({ onUploaded }: { onUploaded?: () => void }) {
       return doc;
     },
     onSuccess: () => {
-      client.invalidateQueries({ queryKey: ["documents"] });
+      client.invalidateQueries({ queryKey: ["documents"], refetchType: "all" });
       setFile(null);
       onUploaded?.();
     },
